@@ -39,7 +39,7 @@ public class Shooter extends SubsystemBase {
     public SparkFlexConfig shooterConfig;
 
     /** Velocity gains carried over from the original single-motor setup. */
-    double Kp = 0.00125;
+    double Kp = 0.0005;
     double Ki = 0;
     double Kd = 0;
 

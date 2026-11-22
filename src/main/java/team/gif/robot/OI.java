@@ -36,7 +36,7 @@ public class OI {
      * true if a second person should also be able to collect and shoot; the aux
      * bumpers do the same thing as the driver's.
      */
-    public static final boolean USE_AUX_CONTROLLER = false;
+    public static final boolean USE_AUX_CONTROLLER = true;
 
     /** Only used when {@link #USE_AUX_CONTROLLER} is true. */
     public final CommandXboxController aux =

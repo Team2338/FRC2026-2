@@ -28,7 +28,7 @@ public final class Constants {
      * for demos. Starting point comes from the old 2.8-3.0 m distance-map entries.
      * Tune on the real robot.
      */
-    public static final double SHOOTER_RPM = 3000.0;
+    public static final double SHOOTER_RPM = 4000.0;
 
     /** How far the shooter RPM may be from {@link #SHOOTER_RPM} and still count as "ready". */
     public static final double SHOOTER_RPM_TOLERANCE = 200.0;
@@ -42,7 +42,7 @@ public final class Constants {
      * <p>Reduced from -2000 to cut battery draw during long demos. Raise it back up
      * if fuel starts jamming on the way into the shooter.
      */
-    public static final double SPINDEXER_RPM = -1200.0;
+    public static final double SPINDEXER_RPM = -1000;
 
     /** Collector motor output while collecting. Negative is "pull in" on this robot. */
     public static final double COLLECTOR_IN_PERCENT = -0.5;
@@ -55,6 +55,14 @@ public final class Constants {
      */
     public static final double INDEX_WHEELS_SPEED_PER = 0.3;
 
+    // OI constants
+    public static final class OI {
+        public static final double DRIVE_SPEED_MULTIPLIER = 0.3;
+        public static final double GYRO_RESET_0 = 0;
+        public static final double GYRO_RESET_90 = 90;
+        public static final double GYRO_RESET_180 = 180;
+        public static final double GYRO_RESET_270 = 270;
+    }
     /**
      * Seconds the shooter and indexer run before the spindexer starts feeding.
      *
@@ -88,7 +96,7 @@ public final class Constants {
     /** Everything the turret aim loop needs to find and center one AprilTag. */
     public static final class Vision {
         /** NetworkTables name of the Limelight. Must match the name in the Limelight web UI. */
-        public static final String LIMELIGHT_NAME = "limelight-turret";
+        public static final String LIMELIGHT_NAME = "limelight-rear";
 
         /** Limelight pipeline that is configured for AprilTags. */
         public static final int PIPELINE = 0;
@@ -97,13 +105,13 @@ public final class Constants {
         public static final int TARGET_TAG_ID = -1;
 
         /** Proportional gain for the turret aim loop. */
-        public static final double AIM_KP = 0.02;
+        public static final double AIM_KP = 0.008;
 
         /** Integral gain. Left at zero: the turret does not need to remove steady-state error. */
-        public static final double AIM_KI = 0.0;
+        public static final double AIM_KI = 0.001;
 
         /** Derivative gain, used to damp oscillation from the ~7 FPS Limelight 2+. */
-        public static final double AIM_KD = 0.001;
+        public static final double AIM_KD = 0.00;
 
         /** Largest motor percent the aim loop may command. Keeps the turret from slamming. */
         public static final double AIM_MAX_OUTPUT = 0.35;
@@ -121,6 +129,6 @@ public final class Constants {
     /** Controller input handling. */
     public static final class Joystick {
         /** Stick values smaller than this are treated as zero. */
-        public static final double DEADBAND = 0.1;
+        public static final double DEADBAND = 0.04;
     }
 }

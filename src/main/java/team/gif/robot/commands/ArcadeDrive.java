@@ -2,6 +2,7 @@ package team.gif.robot.commands;
 
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
+import team.gif.robot.Constants;
 import team.gif.robot.Robot;
 
 /**
@@ -37,9 +38,9 @@ public class ArcadeDrive extends Command {
         }
 
         // Negated: pushing the left stick forward returns a negative value.
-        double speed = -Robot.oi.driver.getLeftY();
+        double speed = Robot.oi.driver.getRightX() * Constants.OI.DRIVE_SPEED_MULTIPLIER;
         // Right stick: positive is right.
-        double rotation = Robot.oi.driver.getRightX();
+        double rotation = Robot.oi.driver.getLeftY() * Constants.OI.DRIVE_SPEED_MULTIPLIER;
 
         Robot.driveTrain.driveArcade(speed, rotation);
     }
