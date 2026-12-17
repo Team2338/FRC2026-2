@@ -99,7 +99,7 @@ public class OI {
 
         // Collect is the left bumper, matching how the robot has always been driven.
         // It runs the collector by itself; the indexer belongs to the shoot sequence.
-        dLBump.whileTrue(new Collect());
+        dLBump.onTrue(new Collect());
 
         // Shoot is the right bumper: shooter + indexer start together, then the
         // spindexer joins in after the spin-up delay (see Shoot).
@@ -107,7 +107,7 @@ public class OI {
 
         // Optional second operator. Disabled unless USE_AUX_CONTROLLER is flipped.
         if (USE_AUX_CONTROLLER) {
-            aLBump.whileTrue(new Collect());
+            aLBump.onTrue(new Collect());
             aRBump.whileTrue(new Shoot());
         }
     }

@@ -14,6 +14,7 @@ import team.gif.robot.Robot;
  * fuel back out of the robot.
  */
 public class Collect extends Command {
+    int timer = 0;
 
     public Collect() {
         super();
@@ -23,15 +24,17 @@ public class Collect extends Command {
     @Override
     public void execute() {
         Robot.collector.turn(Constants.COLLECTOR_IN_PERCENT);
+        timer++;
     }
 
     @Override
     public boolean isFinished() {
-        return false;
+        return timer>150;
     }
 
     @Override
     public void end(boolean interrupted) {
         Robot.collector.turn(0);
+        timer = 0;
     }
 }
