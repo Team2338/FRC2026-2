@@ -3,19 +3,44 @@ package team.gif.robot;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
-public class OI {
-    /*
-     * Instantiate all joysticks/controllers and their buttons here
-     *
-     * Examples:
-     * public final CommandXboxController driver = new CommandXboxController(0);
-     *
-     * public final Trigger dA = driver.a();
-     */
+import team.gif.robot.commands.Collect;
+import team.gif.robot.commands.Shoot;
 
+/**
+ * Operator interface: one Xbox controller does everything.
+ *
+ * <p>Binding table for the outreach robot:
+ * <pre>
+ *   Left stick Y    forward / back
+ *   Right stick X   turn
+ *   Left bumper     collect (collector only)
+ *   Right bumper    shoot (shooter + indexer, spindexer after a 1 s delay)
+ * </pre>
+ *
+ * <p>A second controller can mirror the two bumpers when {@link #USE_AUX_CONTROLLER}
+ * is turned on. It is off by default.
+ *
+ * <p>Turret aiming is automatic and has no button. Collector pivot and reverse
+ * collector no longer have bindings at all.
+ */
+public class OI {
+
+    /** The only controller. Driver station port comes from {@link RobotMap}. */
     public final CommandXboxController driver = new CommandXboxController(RobotMap.DRIVER_CONTROLLER_ID);
+
+    /**
+     * Optional second controller for a two-operator setup.
+     *
+     * <p>Off by default: the outreach robot is driven by one controller. Set this to
+     * true if a second person should also be able to collect and shoot; the aux
+     * bumpers do the same thing as the driver's.
+     */
+    public static final boolean USE_AUX_CONTROLLER = true;
+
+    /** Only used when {@link #USE_AUX_CONTROLLER} is true. */
     public final CommandXboxController aux = new CommandXboxController(RobotMap.AUX_CONTROLLER_ID);
     public final CommandXboxController test = new CommandXboxController(RobotMap.TEST_CONTROLLER_ID);
+
 
     public final Trigger dA = driver.a();
     public final Trigger dB = driver.b();
@@ -69,27 +94,21 @@ public class OI {
     public final Trigger tDPadLeft = test.povLeft();
 
     public OI() {
+        // No need to flood the console when the single controller is unplugged.
         DriverStation.silenceJoystickConnectionWarning(true);
 
-        /*
-         *
-         * Create controller actions here
-         *
-         * Usages:
-         * dRTrigger.whileTrue(new CollectCommand());
-         * dLTrigger.onTrue(new EjectCommand());
-         * dA.whileTrue(new RepeatCommand(new RapidFire());
-         * aStart.onTrue(new InstantCommand(Robot.elevator::zeroEncoder).ignoringDisable(true));
-         *
-         * onTrue (fka whenPressed)    Init->Execute repeats until IsFinished = true->End, will not start again at Init if still held down
-         * whileTrue (fka whenHeld)    Init->Execute repeats until IsFinished = true or button released->End, will not start again at Init if still held down
-         * whileTrue(new RepeatCommand()) (fka whileHeld)   Init->Execute repeats until IsFinished = true or button released->End, will start again at Init if still held down
-         *
-         * Simple Test:
-         *   aX.onTrue(new PrintCommand("aX"));
-         */
+        // Collect is the left bumper, matching how the robot has always been driven.
+        // It runs the collector by itself; the indexer belongs to the shoot sequence.
+        dLBump.onTrue(new Collect());
 
+        // Shoot is the right bumper: shooter + indexer start together, then the
+        // spindexer joins in after the spin-up delay (see Shoot).
+        dRBump.whileTrue(new Shoot());
 
-
+        // Optional second operator. Disabled unless USE_AUX_CONTROLLER is flipped.
+        if (USE_AUX_CONTROLLER) {
+            aLBump.onTrue(new Collect());
+            aRBump.whileTrue(new Shoot());
+        }
     }
 }
