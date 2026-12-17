@@ -96,7 +96,7 @@ public final class Constants {
     /** Everything the turret aim loop needs to find and center one AprilTag. */
     public static final class Vision {
         /** NetworkTables name of the Limelight. Must match the name in the Limelight web UI. */
-        public static final String LIMELIGHT_NAME = "limelight-rear";
+        public static final String LIMELIGHT_NAME = "limelight-front";
 
         /** Limelight pipeline that is configured for AprilTags. */
         public static final int PIPELINE = 0;
