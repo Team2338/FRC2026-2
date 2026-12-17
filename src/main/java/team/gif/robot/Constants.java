@@ -29,7 +29,7 @@ public final class Constants {
      * Tune on the real robot.
      */
     public static final double SHOOTER_RPM = 4000.0;
-    public static final double SHOOTER_RPM_SLOW = 2000.0;
+    public static final double SHOOTER_RPM_SLOW = 2750.0;
 
 
     /** How far the shooter RPM may be from {@link #SHOOTER_RPM} and still count as "ready". */

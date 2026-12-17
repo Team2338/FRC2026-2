@@ -5,6 +5,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import team.gif.robot.commands.Collect;
 import team.gif.robot.commands.Shoot;
+import team.gif.robot.commands.ShootShort;
 
 /**
  * Operator interface: one Xbox controller does everything.
@@ -100,6 +101,7 @@ public class OI {
         // Collect is the left bumper, matching how the robot has always been driven.
         // It runs the collector by itself; the indexer belongs to the shoot sequence.
         dLBump.onTrue(new Collect());
+        dRTrigger.whileTrue(new ShootShort());
 
         // Shoot is the right bumper: shooter + indexer start together, then the
         // spindexer joins in after the spin-up delay (see Shoot).
